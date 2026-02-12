@@ -1,0 +1,142 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Orbitron:wght@400;700;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  font-family: 'Orbitron', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+  color: #e2e8f0;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+/* Gamified button styles */
+.btn-primary {
+  @apply px-6 py-3 bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-bold rounded-lg transform transition-all duration-300 hover:scale-110 hover:shadow-2xl hover:shadow-purple-500/50 active:scale-95 border-2 border-indigo-400 uppercase text-sm;
+}
+
+.btn-secondary {
+  @apply px-6 py-3 bg-gradient-to-r from-pink-600 to-rose-600 text-white font-bold rounded-lg transform transition-all duration-300 hover:scale-110 hover:shadow-2xl hover:shadow-pink-500/50 active:scale-95 border-2 border-pink-400 uppercase text-sm;
+}
+
+.btn-accent {
+  @apply px-6 py-3 bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-bold rounded-lg transform transition-all duration-300 hover:scale-110 hover:shadow-2xl hover:shadow-cyan-500/50 active:scale-95 border-2 border-cyan-400 uppercase text-sm;
+}
+
+/* Gamified card styles */
+.card-game {
+  @apply bg-gradient-to-br from-slate-800 to-slate-900 border-2 border-purple-500/50 rounded-xl shadow-2xl shadow-purple-500/20 hover:border-purple-400 transition-all duration-300 hover:shadow-purple-500/40 transform hover:scale-105;
+}
+
+.card-nft {
+  @apply bg-gradient-to-br from-indigo-900 to-slate-900 border-4 border-yellow-400 rounded-lg shadow-2xl shadow-yellow-500/30 hover:shadow-yellow-500/60 transition-all duration-300 transform hover:-translate-y-2;
+}
+
+/* Leaderboard item styles */
+.leaderboard-item {
+  @apply bg-gradient-to-r from-slate-800 via-purple-900 to-slate-800 border-l-4 border-purple-500 pl-4 py-4 rounded-r-lg transform transition-all duration-300 hover:border-yellow-400 hover:shadow-2xl hover:shadow-purple-500/50 cursor-pointer hover:-translate-y-1;
+}
+
+.leaderboard-rank {
+  @apply text-3xl font-black bg-gradient-to-r from-yellow-400 to-orange-500 bg-clip-text text-transparent drop-shadow-lg;
+}
+
+/* Leaflet overrides */
+.leaflet-container {
+  width: 100%;
+  height: 100%;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(139, 92, 246, 0.4);
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  border: 2px solid #8b5cf6;
+}
+
+.leaflet-popup-content {
+  color: #e2e8f0;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);
+  border-radius: 10px;
+  border: 2px solid #0f172a;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #a78bfa 0%, #f472b6 100%);
+}
+
+/* Badge styles */
+.badge-gold {
+  @apply bg-gradient-to-r from-yellow-400 to-orange-500 text-slate-900 font-bold px-3 py-1 rounded-full text-xs uppercase;
+}
+
+.badge-silver {
+  @apply bg-gradient-to-r from-gray-300 to-gray-400 text-slate-900 font-bold px-3 py-1 rounded-full text-xs uppercase;
+}
+
+.badge-bronze {
+  @apply bg-gradient-to-r from-orange-300 to-yellow-600 text-slate-900 font-bold px-3 py-1 rounded-full text-xs uppercase;
+}
+
+/* Glow effect */
+.glow-text {
+  @apply text-white drop-shadow-lg;
+  text-shadow: 0 0 10px rgba(139, 92, 246, 0.8), 0 0 20px rgba(236, 72, 153, 0.6);
+}
+
+/* Neon border */
+.neon-border {
+  border: 2px solid;
+  border-image: linear-gradient(45deg, #8b5cf6, #ec4899, #06b6d4) 1;
+}
+
+/* Persistent notification pulse animation */
+@keyframes persistent-pulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.5), 0 0 40px rgba(236, 72, 153, 0.3);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 0 30px rgba(139, 92, 246, 0.8), 0 0 60px rgba(236, 72, 153, 0.5);
+  }
+}
+
+.animate-persistent-pulse {
+  animation: persistent-pulse 2s ease-in-out infinite;
+}
+
+

@@ -1,0 +1,57 @@
+import express from 'express';
+import cors from 'cors';
+import dotenv from 'dotenv';
+import http from 'http';
+import { errorHandler, requestLogger } from './middleware/index.js';
+import userRoutes from './routes/users.js';
+import locationRoutes from './routes/locations.js';
+import nftRoutes from './routes/nfts.js';
+import voteRoutes from './routes/votes.js';
+import rankingRoutes from './routes/rankings.js';
+import verificationRoutes from './routes/verification.js';
+import { startRankingScheduler } from './services/rankingService.js';
+dotenv.config();
+const app = express();
+const PORT = process.env.PORT || 3001;
+// Middleware
+app.use(cors({ origin: process.env.CORS_ORIGIN || '*' }));
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+app.use(requestLogger);
+// Health check endpoint
+app.get('/health', (req, res) => {
+    res.json({ status: 'OK', timestamp: new Date().toISOString() });
+});
+// API Routes
+app.use('/api/users', userRoutes);
+app.use('/api/locations', locationRoutes);
+app.use('/api/nfts', nftRoutes);
+app.use('/api/votes', voteRoutes);
+app.use('/api/rankings', rankingRoutes);
+app.use('/api/verify', verificationRoutes);
+// 404 handler
+app.use((req, res) => {
+    res.status(404).json({
+        error: 'Not Found',
+        message: `Route ${req.method} ${req.path} not found`,
+    });
+});
+// Error handler
+app.use(errorHandler);
+// Start ranking scheduler
+startRankingScheduler();
+// Start server with SO_REUSEADDR to handle TIME_WAIT connections
+const server = http.createServer(app);
+server.listen(PORT, () => {
+    console.log(`✅ Heritage Chain Backend running on http://localhost:${PORT}`);
+    console.log(`📊 API Documentation at http://localhost:${PORT}/api/docs`);
+});
+server.on('error', (err) => {
+    if (err.code === 'EADDRINUSE') {
+        console.error(`❌ Port ${PORT} is already in use. Please kill the process using this port.`);
+        process.exit(1);
+    }
+    throw err;
+});
+export default app;
+//# sourceMappingURL=index.js.map

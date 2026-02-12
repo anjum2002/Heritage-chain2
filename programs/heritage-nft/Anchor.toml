@@ -1,0 +1,17 @@
+[features]
+default = ["devnet"]
+devnet = []
+mainnet = []
+
+[programs.devnet]
+heritage_nft = "your_program_id_here"
+
+[registry]
+url = "https://anchor.projectserum.com"
+
+[provider]
+cluster = "devnet"
+wallet = "~/.config/solana/id.json"
+
+[scripts]
+test = "anchor test"

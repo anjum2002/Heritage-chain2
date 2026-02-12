@@ -1,0 +1,16 @@
+[package]
+name = "heritage-nft"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+anchor-lang = "0.28"
+anchor-spl = "0.28"
+solana-program = "~1.17"
+spl-token = { version = "~4.0", features = ["no-entrypoint"] }
+spl-associated-token-account = { version = "~2.0" }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1

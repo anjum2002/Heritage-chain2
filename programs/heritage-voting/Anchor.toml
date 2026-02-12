@@ -1,0 +1,17 @@
+[features]
+default = ["devnet"]
+devnet = []
+mainnet = []
+
+[programs.devnet]
+heritage_voting = "GgveWEuGPmh1GqT6bgRKFqGoWsQxZyxxyc1TcMpKz2a9"
+
+[registry]
+url = "https://anchor.projectserum.com"
+
+[provider]
+cluster = "devnet"
+wallet = "~/.config/solana/id.json"
+
+[scripts]
+test = "anchor test"

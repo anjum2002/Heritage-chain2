@@ -1,0 +1,88 @@
+{
+  "hash": "2055f4ea",
+  "configHash": "5e694a82",
+  "lockfileHash": "ab436732",
+  "browserHash": "3c8de1dd",
+  "optimized": {
+    "@solana/wallet-adapter-react": {
+      "src": "../../node_modules/@solana/wallet-adapter-react/lib/esm/index.js",
+      "file": "@solana_wallet-adapter-react.js",
+      "fileHash": "09cdeb9f",
+      "needsInterop": false
+    },
+    "@solana/wallet-adapter-react-ui": {
+      "src": "../../node_modules/@solana/wallet-adapter-react-ui/lib/esm/index.js",
+      "file": "@solana_wallet-adapter-react-ui.js",
+      "fileHash": "1127d65d",
+      "needsInterop": false
+    },
+    "axios": {
+      "src": "../../node_modules/axios/index.js",
+      "file": "axios.js",
+      "fileHash": "0dca9986",
+      "needsInterop": false
+    },
+    "buffer": {
+      "src": "../../node_modules/buffer/index.js",
+      "file": "buffer.js",
+      "fileHash": "72eb7ae4",
+      "needsInterop": true
+    },
+    "leaflet": {
+      "src": "../../node_modules/leaflet/dist/leaflet-src.js",
+      "file": "leaflet.js",
+      "fileHash": "47a8bd19",
+      "needsInterop": true
+    },
+    "react": {
+      "src": "../../node_modules/react/index.js",
+      "file": "react.js",
+      "fileHash": "9ef08b4c",
+      "needsInterop": true
+    },
+    "react-dom/client": {
+      "src": "../../node_modules/react-dom/client.js",
+      "file": "react-dom_client.js",
+      "fileHash": "0551a4d2",
+      "needsInterop": true
+    },
+    "react-leaflet": {
+      "src": "../../node_modules/react-leaflet/lib/index.js",
+      "file": "react-leaflet.js",
+      "fileHash": "8ee184d0",
+      "needsInterop": false
+    },
+    "react-router-dom": {
+      "src": "../../node_modules/react-router-dom/dist/index.js",
+      "file": "react-router-dom.js",
+      "fileHash": "0b4aed49",
+      "needsInterop": false
+    },
+    "react/jsx-dev-runtime": {
+      "src": "../../node_modules/react/jsx-dev-runtime.js",
+      "file": "react_jsx-dev-runtime.js",
+      "fileHash": "ea8f53fb",
+      "needsInterop": true
+    }
+  },
+  "chunks": {
+    "chunk-OFI5VKBA": {
+      "file": "chunk-OFI5VKBA.js"
+    },
+    "chunk-J42NGCRF": {
+      "file": "chunk-J42NGCRF.js"
+    },
+    "chunk-CXRN6EGV": {
+      "file": "chunk-CXRN6EGV.js"
+    },
+    "chunk-UHINIFCJ": {
+      "file": "chunk-UHINIFCJ.js"
+    },
+    "chunk-W4EHDCLL": {
+      "file": "chunk-W4EHDCLL.js"
+    },
+    "chunk-EWTE5DHJ": {
+      "file": "chunk-EWTE5DHJ.js"
+    }
+  }
+}
